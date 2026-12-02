@@ -497,6 +497,34 @@
   .sitefooter h2{font-size:13px;font-weight:700;color:var(--ink);margin:16px 0 4px;letter-spacing:.02em}
   .sitefooter h2:first-child{margin-top:0}
   .sitefooter p{margin:0;font-size:12.5px;color:var(--ink2)}
+  /* 共有ボタン（プライバシーポリシーの上）：1つのボタンで開き、
+     X／Instagram／LINE／リンクコピーの4つを出す */
+  .sharebox{margin-top:26px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-align:center}
+  .sharebtn{display:inline-flex;align-items:center;gap:9px;background:var(--forest);color:#fff;border:0;
+    border-radius:999px;padding:12px 26px;font-family:inherit;font-size:15.5px;font-weight:800;
+    cursor:pointer;min-height:48px}
+  @media (prefers-color-scheme: dark){ .sharebtn{color:#10231a} }
+  .sharebtn svg{width:19px;height:19px;flex:none}
+  .sharebtn .sharechev{width:15px;height:15px;transition:transform .18s ease}
+  .sharebtn[aria-expanded="true"] .sharechev{transform:rotate(180deg)}
+  @media (prefers-reduced-motion: reduce){ .sharebtn .sharechev{transition:none} }
+  .sharepanel{margin-top:14px}
+  .sharepanel[hidden]{display:none}
+  .shareopts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .shareopt{flex:1 1 150px;max-width:230px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;
+    font-family:inherit;font-size:14.5px;font-weight:800;color:var(--ink);text-decoration:none;
+    cursor:pointer;min-height:50px}
+  .shareopt:active{background:var(--paper2)}
+  .shareopt .sic{width:30px;height:30px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center}
+  .shareopt .sic svg{width:17px;height:17px;display:block}
+  .sic-x{background:#000}
+  .sic-ig{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)}
+  .sic-line{background:#06c755;color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.02em}
+  .sic-copy{background:var(--forest)}
+  .sharestatus{margin:12px 0 0;font-size:13.5px;font-weight:700;color:var(--forest-d);min-height:1.5em}
+  .sharestatus:empty{min-height:0;margin:0}
   .empty{padding:34px 10px;text-align:center;color:var(--ink2)}
   /* ===== ヒーロー（ガレージイラスト全面背景＋降雪アニメーション） =====
      4:2（2:1）イラスト（左に少年と板、右は開けた空と雪面）を全面背景に敷く。
@@ -890,6 +918,35 @@
     <div class="cmpouter">
       <div class="cmpgrid" id="cmpGrid"></div>
       <div class="cmpfade" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="sharebox" aria-label="このサイトを共有">
+    <button class="sharebtn" id="shareToggle" type="button" aria-expanded="false" aria-controls="sharePanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      このサイトを共有する
+      <svg class="sharechev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="sharepanel" id="sharePanel" hidden>
+      <div class="shareopts">
+        <a class="shareopt" href="https://x.com/intent/tweet?text=%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89%E6%AF%94%E8%BC%83%E3%81%8F%E3%82%93%EF%BD%9C2025-26%EF%BC%8F26-27%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B3%E3%81%AE%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89653%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E3%80%81%E5%AE%9A%E4%BE%A1%E3%83%BB%E3%83%95%E3%83%AC%E3%83%83%E3%82%AF%E3%82%B9%E3%83%BB%E3%82%B5%E3%82%A4%E3%82%BA%E5%B1%95%E9%96%8B%E3%83%BB%E5%BD%A2%E7%8A%B6%E3%81%A7%E6%AF%94%E8%BC%83%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%B5%E3%82%A4%E3%83%88&amp;url=https%3A//hikaku-kun.com/" target="_blank" rel="noopener">
+          <span class="sic sic-x"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg></span>
+          Xで共有
+        </a>
+        <button class="shareopt" id="shareInstagram" type="button">
+          <span class="sic sic-ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="#fff" stroke="none"/></svg></span>
+          Instagram
+        </button>
+        <a class="shareopt" href="https://social-plugins.line.me/lineit/share?url=https%3A//hikaku-kun.com/&amp;text=%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89%E6%AF%94%E8%BC%83%E3%81%8F%E3%82%93%EF%BD%9C2025-26%EF%BC%8F26-27%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B3%E3%81%AE%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89653%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E3%80%81%E5%AE%9A%E4%BE%A1%E3%83%BB%E3%83%95%E3%83%AC%E3%83%83%E3%82%AF%E3%82%B9%E3%83%BB%E3%82%B5%E3%82%A4%E3%82%BA%E5%B1%95%E9%96%8B%E3%83%BB%E5%BD%A2%E7%8A%B6%E3%81%A7%E6%AF%94%E8%BC%83%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%B5%E3%82%A4%E3%83%88" target="_blank" rel="noopener">
+          <span class="sic sic-line">LINE</span>
+          LINEで送る
+        </a>
+        <button class="shareopt" id="shareCopy" type="button">
+          <span class="sic sic-copy"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 5.93"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.83-1.83"/></svg></span>
+          リンクをコピー
+        </button>
+      </div>
+      <p class="sharestatus" id="shareStatus" aria-live="polite"></p>
     </div>
   </section>
 
@@ -5873,6 +5930,59 @@ render();
     }).observe(canvas.parentElement);
   } else { start(); }
   document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+})();
+</script>
+<script>
+/* 共有ボタン（ページ最下部）：1つのボタンでパネルを開き、
+   X／Instagram／LINE／リンクコピーの4つを出す。
+   共有先URLは公開ドメイン hikaku-kun.com で固定する */
+(function(){
+  var SHARE_URL = 'https://hikaku-kun.com/';
+  var SHARE_TITLE = 'スノーボード比較くん';
+  var SHARE_TEXT = 'スノーボード比較くん｜2025-26／26-27シーズンのスノーボード653モデルを、定価・フレックス・サイズ展開・形状で比較できるサイト';
+  var toggle = document.getElementById('shareToggle');
+  var panel = document.getElementById('sharePanel');
+  var status = document.getElementById('shareStatus');
+  if (!toggle || !panel) return;
+  toggle.addEventListener('click', function(){
+    var open = panel.hidden;
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  function showStatus(msg){ if (status) status.textContent = msg; }
+  function copyLink(done){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(true); }
+      catch (e) { done(false); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(SHARE_URL).then(function(){ done(true); }, fallback);
+    } else { fallback(); }
+  }
+  var copyBtn = document.getElementById('shareCopy');
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    copyLink(function(ok){
+      showStatus(ok ? 'リンクをコピーしました：' + SHARE_URL : 'コピーできませんでした。URLは ' + SHARE_URL + ' です');
+    });
+  });
+  /* InstagramにはWeb向けの共有URLがないため、端末の共有シート
+     （Instagramも選べる）を開く。使えない環境ではリンクをコピーする */
+  var igBtn = document.getElementById('shareInstagram');
+  if (igBtn) igBtn.addEventListener('click', function(){
+    if (navigator.share){
+      navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(function(){});
+    } else {
+      copyLink(function(ok){
+        showStatus(ok ? 'リンクをコピーしました。Instagramに貼り付けて共有できます' : 'コピーできませんでした。URLは ' + SHARE_URL + ' です');
+      });
+    }
+  });
 })();
 </script>
 </body>

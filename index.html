@@ -596,8 +596,8 @@
       linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 46%),
       linear-gradient(180deg,rgba(var(--hsrgb),.97) 0%,rgba(var(--hsrgb),1) 55%,var(--hs-deep) 140%);
     border:1.5px solid rgba(255,255,255,.55);border-radius:12px;
-    color:#fff;padding:14px 6px 12px;cursor:pointer;
-    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    color:#fff;padding:14px 6px 12px;cursor:pointer;text-align:center;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",sans-serif;
     box-shadow:
       inset 0 1.5px 0 rgba(255,255,255,.45),
       inset 0 -10px 16px rgba(5,15,36,.30),
@@ -621,8 +621,10 @@
   .hstyle[data-qstyle="パウダー"]{--hsc:#0ea5e9;--hsrgb:14,165,233;--hs-deep:#075985;
     --hssel-bg:#0284c7;--hssel-ink:#fff}
   .hstyle .hlabel{position:relative;z-index:1;
-    font-size:21px;font-weight:900;letter-spacing:.05em;line-height:1.25;white-space:nowrap;
-    display:inline-block;transform:skewX(-5deg);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",sans-serif;
+    font-size:25px;font-weight:900;letter-spacing:.05em;line-height:1.25;white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    transform:skewX(-5deg);
     text-shadow:0 1px 3px rgba(22,52,33,.55),0 2px 10px rgba(22,52,33,.35)}
   /* 選択中：ベタ塗りに近い強い発色＋白リングで未選択と一目で区別する */
   .hstyle[aria-pressed="true"]{
@@ -647,11 +649,11 @@
   @media (max-width:767px){
     .herostyles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:min(204px,55vw);max-width:none}
     .hstyle{flex:none;max-width:none;min-height:48px;padding:10px 2px 8px;border-radius:10px}
-    .hstyle .hlabel{font-size:13.5px;letter-spacing:.02em}
+    .hstyle .hlabel{font-size:16px;letter-spacing:.02em}
   }
   @media (max-width:360px){
     .herostyles{gap:5px}
-    .hstyle .hlabel{font-size:12px}
+    .hstyle .hlabel{font-size:14.5px}
   }
   @media (max-width:767px){
     .heroeyebrow{font-size:10.5px;letter-spacing:.13em}

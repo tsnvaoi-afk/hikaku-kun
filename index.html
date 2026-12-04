@@ -503,6 +503,18 @@
   .sitefooter h2{font-size:13px;font-weight:700;color:var(--ink);margin:16px 0 4px;letter-spacing:.02em}
   .sitefooter h2:first-child{margin-top:0}
   .sitefooter p{margin:0;font-size:12.5px;color:var(--ink2)}
+  /* コラム一覧（ツール下・共有ボタンの上）：コンパクトな1枠 */
+  .columnbox{margin-top:26px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+  .columnbox h2{margin:0 0 10px;font-size:16px;color:var(--forest);letter-spacing:.02em;line-height:1.3}
+  .columnlist{list-style:none;margin:0;padding:0}
+  .columnlist a{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:11px 14px;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.5;
+    text-decoration:none;min-height:48px}
+  .columnlist a::after{content:"›";flex:none;font-size:20px;line-height:1;color:var(--forest);font-weight:800}
+  .columnlist a:hover{border-color:var(--forest);background:var(--paper2)}
+  .columnlist a:focus-visible{outline:2.5px solid var(--forest);outline-offset:2px}
   /* 共有ボタン（プライバシーポリシーの上）：1つのボタンで開き、
      X／Instagram／LINE／リンクコピーの4つを出す */
   .sharebox{margin-top:26px;background:var(--card);border:1px solid var(--line);
@@ -925,6 +937,13 @@
       <div class="cmpgrid" id="cmpGrid"></div>
       <div class="cmpfade" aria-hidden="true"></div>
     </div>
+  </section>
+
+  <section class="columnbox" aria-label="コラム">
+    <h2>コラム</h2>
+    <ul class="columnlist">
+      <li><a href="https://hikaku-kun.com/column/beginner-length.html">スノーボード初心者は何センチの板を選ぶ？長さの決め方</a></li>
+    </ul>
   </section>
 
   <section class="sharebox" aria-label="このサイトを共有">

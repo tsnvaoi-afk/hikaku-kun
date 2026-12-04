@@ -503,18 +503,30 @@
   .sitefooter h2{font-size:13px;font-weight:700;color:var(--ink);margin:16px 0 4px;letter-spacing:.02em}
   .sitefooter h2:first-child{margin-top:0}
   .sitefooter p{margin:0;font-size:12.5px;color:var(--ink2)}
-  /* コラム一覧（ツール下・共有ボタンの上）：コンパクトな1枠 */
-  .columnbox{margin-top:26px;background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
-  .columnbox h2{margin:0 0 10px;font-size:16px;color:var(--forest);letter-spacing:.02em;line-height:1.3}
-  .columnlist{list-style:none;margin:0;padding:0}
-  .columnlist a{display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:var(--paper);border:1px solid var(--line);border-radius:10px;
-    padding:11px 14px;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.5;
-    text-decoration:none;min-height:48px}
-  .columnlist a::after{content:"›";flex:none;font-size:20px;line-height:1;color:var(--forest);font-weight:800}
-  .columnlist a:hover{border-color:var(--forest);background:var(--paper2)}
+  /* コラム一覧（ツール下・共有ボタンの上）：小さく中央に置く上品な1枠 */
+  .columnbox{margin:22px auto 0;max-width:620px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 1px 4px rgba(22,52,33,.05);padding:11px 12px 12px}
+  .columnbox h2{display:flex;align-items:center;gap:10px;margin:0 2px 9px;
+    font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:.22em;line-height:1.3}
+  .columnbox h2::before{content:"";flex:none;width:18px;height:2px;border-radius:2px;background:var(--forest)}
+  .columnbox h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .columnlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .columnlist a{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--paper);border:1px solid transparent;border-radius:999px;
+    padding:6px 6px 6px 14px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.45;
+    text-decoration:none;min-height:38px;transition:background .15s ease,border-color .15s ease}
+  .columnlist a::after{content:"›";flex:none;width:24px;height:24px;border-radius:50%;
+    background:var(--forest);color:#fff;font-size:16px;font-weight:700;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding-bottom:1px}
+  @media (prefers-color-scheme: dark){ .columnlist a::after{color:#10231a} }
+  .columnlist a:hover{border-color:var(--line);background:var(--paper2)}
   .columnlist a:focus-visible{outline:2.5px solid var(--forest);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){ .columnlist a{transition:none} }
+  @media (max-width:767px){
+    .columnbox{margin-top:18px;padding:10px 10px 11px}
+    .columnlist a{font-size:12.5px;padding-left:12px}
+  }
   /* 共有ボタン（プライバシーポリシーの上）：1つのボタンで開き、
      X／Instagram／LINE／リンクコピーの4つを出す */
   .sharebox{margin-top:26px;background:var(--card);border:1px solid var(--line);

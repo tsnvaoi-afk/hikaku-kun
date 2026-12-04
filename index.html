@@ -429,11 +429,11 @@
   #compareView.show{display:block}
   .cmpouter{position:relative}
   .cmpgrid{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:6px}
-  .cmphint{font-size:12.5px;color:var(--ink2);margin:8px 2px 6px}
   .cmpfade{position:absolute;top:0;right:0;bottom:0;width:36px;pointer-events:none;
     background:linear-gradient(to right,transparent,var(--paper))}
   .cmptable{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--line);border-top:0;
+    border-radius:0 0 var(--radius) var(--radius);
     box-shadow:var(--shadow);font-size:13.5px}
   .cmptable th,.cmptable td{padding:7px 10px;border-bottom:1px solid var(--line);
     text-align:left;vertical-align:top}
@@ -441,15 +441,20 @@
   .cmptable th.cmplab{position:sticky;left:0;z-index:3;background:var(--card);color:var(--ink2);
     font-weight:600;width:102px;min-width:102px;max-width:102px;
     box-shadow:8px 0 10px -8px rgba(22,52,33,.45)}
-  /* ヘッダー行（板名）は上固定：ページスクロール時は sticky ツールバー（検索／
-     並び替えバー）の高さ（--cmp-top、JSで実測して設定）分だけ下にずらして
-     板名が見切れないようにする。左列の固定より上に重ね、下方向の影で区切る */
-  .cmptable th.cmphead{position:sticky;top:var(--cmp-top,65px);z-index:4;background:var(--card);
-    min-width:238px;font-weight:400;
-    box-shadow:0 8px 10px -8px rgba(22,52,33,.45)}
-  /* 左上の角セル：左固定＋上固定の両方に効かせ、最前面に置く */
-  .cmptable tr:first-child th.cmplab{top:var(--cmp-top,65px);z-index:5;
-    box-shadow:8px 0 10px -8px rgba(22,52,33,.45),0 8px 10px -8px rgba(22,52,33,.45)}
+  .cmptable th.cmphead{background:var(--card);min-width:238px;font-weight:400}
+  /* ボード名バー：比較表の上に置く専用の帯（div）。th への position:sticky は
+     iOS Safari で効かないため、バー自体を sticky にして上固定する。
+     top はツールバーの高さ（--cmp-top、JSで実測）に合わせ、横位置は表の
+     横スクロールとJSで同期する。左端は項目名列と同じ幅で固定表示する */
+  .cmpnamebar{position:sticky;top:var(--cmp-top,65px);z-index:20;display:flex;align-items:stretch;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;
+    box-shadow:0 10px 12px -10px rgba(22,52,33,.5)}
+  .cmpnamebar-corner{flex:0 0 auto;width:102px;padding:9px 10px;font-size:12.5px;font-weight:600;
+    color:var(--ink2);border-right:1px solid var(--line);display:flex;align-items:center}
+  .cmpnamebar-view{flex:1 1 auto;min-width:0;overflow:hidden}
+  .cmpnamebar-track{display:flex;width:max-content;will-change:transform}
+  .cmpnamecell{flex:0 0 auto;width:238px;padding:9px 10px;font-size:14px;font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
   .cmptable th.cmphead h3{margin:6px 0 2px;font-size:16.5px}
   .cmptable .boardimg{height:128px}
   .cmptable td.cmpcell{font-weight:600;min-width:238px}
@@ -459,18 +464,18 @@
     .cmptable{table-layout:fixed;width:100%}
     .cmptable th.cmplab{width:128px;min-width:128px;max-width:128px}
     .cmptable th.cmphead,.cmptable td.cmpcell{min-width:0}
-    .cmpfade,.cmphint{display:none}
+    .cmpnamebar-corner{width:128px}
+    .cmpfade{display:none}
   }
   /* 比較表：スマホでは列幅・文字・余白・画像を詰めて横スクロール量を減らす。
      項目名の固定列は維持し、390px幅で2板分が見渡せる密度にする */
   @media (max-width:759px){
-    /* スマホ：横スクロール用の枠が縦の sticky を閉じ込めてページスクロールでは
-       ヘッダーが固定されないため、比較表の枠自体を縦にもスクロールできる高さにし、
-       枠内スクロールで板名（ヘッダー行）が枠の上に固定されるようにする。
-       枠内ではツールバー分のオフセットは不要なので top:0 に戻す */
-    .cmpgrid{max-height:calc(100dvh - var(--cmp-top,65px) - 14px);overflow-y:auto}
-    .cmptable th.cmphead{top:0}
-    .cmptable tr:first-child th.cmplab{top:0}
+    /* スマホ：比較表の枠自体を縦にもスクロールできる高さにする。
+       ボード名バーは枠の外（上）に置くので、枠内をスクロールしてもバーは残る。
+       バーの分だけ枠の高さを差し引く */
+    .cmpgrid{max-height:calc(100dvh - var(--cmp-top,65px) - 58px);overflow-y:auto}
+    .cmpnamebar-corner{width:78px;padding:7px 7px;font-size:12px}
+    .cmpnamecell{width:138px;padding:7px 7px;font-size:13px}
     /* 固定レイアウト＋列幅指定で、長い文やサイズ選択に列が押し広げられないようにする */
     .cmptable{font-size:12.5px;table-layout:fixed}
     .cmptable th,.cmptable td{padding:6px 7px}
@@ -494,6 +499,8 @@
     .cmptable th.cmplab{width:66px;min-width:66px;max-width:66px;font-size:11px}
     .cmptable th.cmphead{min-width:116px;width:116px}
     .cmptable td.cmpcell{min-width:116px}
+    .cmpnamebar-corner{width:66px;padding:6px 5px;font-size:11px}
+    .cmpnamecell{width:116px;padding:6px 5px;font-size:12.5px}
     .cmptable th.cmphead h3{font-size:13.5px}
     .cmptable .boardimg{height:72px}
   }
@@ -959,8 +966,11 @@
 
   <section id="compareView" aria-label="比較表">
     <button class="backbtn" id="backBtn">← 一覧に戻る</button>
-    <p class="cmphint">項目名は左に固定されます。表を横にスライドすると、他のボードが見られます。</p>
     <div class="cmpouter">
+      <div class="cmpnamebar" id="cmpNameBar" aria-hidden="true">
+        <div class="cmpnamebar-corner">ボード</div>
+        <div class="cmpnamebar-view"><div class="cmpnamebar-track" id="cmpNameTrack"></div></div>
+      </div>
       <div class="cmpgrid" id="cmpGrid"></div>
       <div class="cmpfade" aria-hidden="true"></div>
     </div>
@@ -6130,8 +6140,27 @@ function sidecutRadiusText(row, src){
   if(/\d/.test(v) && v.indexOf("未確認")<0) return v+srcBadge(src||"off");
   return '<span class="unpub">未確認</span>';
 }
+/* ボード名バーの列幅を比較表の実測幅に合わせ、横スクロール位置を同期する。
+   比較ビューが非表示のときは幅が測れないので、その場合は何もしない
+   （表示直後に requestAnimationFrame 経由で再実行される） */
+function syncCmpBar(){
+  var bar=document.getElementById('cmpNameBar');
+  var grid=document.getElementById('cmpGrid');
+  var track=document.getElementById('cmpNameTrack');
+  if(!bar||!grid||!track) return;
+  var lab=grid.querySelector('th.cmplab');
+  var heads=grid.querySelectorAll('th.cmphead');
+  if(lab&&lab.offsetWidth){
+    bar.querySelector('.cmpnamebar-corner').style.width=lab.offsetWidth+'px';
+    var cells=track.children;
+    for(var i=0;i<heads.length&&i<cells.length;i++){
+      cells[i].style.width=heads[i].offsetWidth+'px';
+    }
+  }
+  track.style.transform='translateX('+(-grid.scrollLeft)+'px)';
+}
 function renderCompare(){
-  /* stickyツールバー（検索／並び替えバー）の実測の高さを、比較表ヘッダーの
+  /* stickyツールバー（検索／並び替えバー）の実測の高さを、ボード名バーの
      上固定オフセット（--cmp-top）に反映する（条件チップ表示時はバーが高くなる） */
   var tb=document.getElementById('toolbar');
   if(tb) document.documentElement.style.setProperty('--cmp-top', tb.offsetHeight+'px');
@@ -6201,6 +6230,15 @@ function renderCompare(){
   html+='</tbody></table>';
   grid.innerHTML=html;
   grid.scrollLeft=0;
+  /* ボード名バーにも同じ並びで名前を入れ、列幅と横位置を表に同期する */
+  var nameTrack=document.getElementById('cmpNameTrack');
+  if(nameTrack){
+    nameTrack.innerHTML=ctxs.map(function(c){
+      return '<div class="cmpnamecell">'+c.m.brand+' '+c.m.name+'</div>';
+    }).join('');
+  }
+  syncCmpBar();
+  requestAnimationFrame(syncCmpBar);
   grid.querySelectorAll('select[data-cmpsize]').forEach(function(sel){
     sel.addEventListener('change',function(){
       cmpSizeSel[sel.getAttribute('data-cmpsize')]=sel.value;
@@ -6211,6 +6249,15 @@ function renderCompare(){
     btn.addEventListener('click',function(){ openDetail(btn.getAttribute('data-cmpdetail')); });
   });
 }
+/* 表を横スクロールしたらボード名バーも同じ量だけずらす */
+document.getElementById('cmpGrid').addEventListener('scroll',function(){
+  var t=document.getElementById('cmpNameTrack');
+  if(t) t.style.transform='translateX('+(-this.scrollLeft)+'px)';
+},{passive:true});
+/* 画面幅が変わったら列幅を測り直す */
+window.addEventListener('resize',function(){
+  if(document.getElementById('compareView').classList.contains('show')) syncCmpBar();
+});
 document.getElementById('doCompare').addEventListener('click',function(){
   if(selected.length<2) return;
   renderCompare();

@@ -442,17 +442,18 @@
     font-weight:600;width:102px;min-width:102px;max-width:102px;
     box-shadow:8px 0 10px -8px rgba(22,52,33,.45)}
   .cmptable th.cmphead{background:var(--card);min-width:238px;font-weight:400}
-  /* ボード名バー：比較表の上に置く専用の帯（div）。th への position:sticky は
-     iOS Safari で効かないため、バー自体を sticky にして上固定する。
-     top はツールバーの高さ（--cmp-top、JSで実測）に合わせ、横位置は表の
-     横スクロールとJSで同期する。左端は項目名列と同じ幅で固定表示する */
+  /* ボード名バー：横スクロールする .cmpgrid の中（表の上）に置く帯。
+     横方向は表と一体でネイティブにスクロールし、縦方向だけ position:sticky で
+     上に固定する（横スクロールをJSの translateX で同期する方式は iPhone 実機で
+     効かなかったため廃止）。左端のコーナーは項目名列と同じく left:0 で固定する */
   .cmpnamebar{position:sticky;top:var(--cmp-top,65px);z-index:20;display:flex;align-items:stretch;
+    width:max-content;min-width:100%;
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;
     box-shadow:0 10px 12px -10px rgba(22,52,33,.5)}
-  .cmpnamebar-corner{flex:0 0 auto;width:102px;padding:9px 10px;font-size:12.5px;font-weight:600;
-    color:var(--ink2);border-right:1px solid var(--line);display:flex;align-items:center}
-  .cmpnamebar-view{flex:1 1 auto;min-width:0;overflow:hidden}
-  .cmpnamebar-track{display:flex;width:max-content;will-change:transform}
+  .cmpnamebar-corner{position:sticky;left:0;z-index:2;flex:0 0 auto;width:102px;padding:9px 10px;
+    font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--card);
+    border-right:1px solid var(--line);display:flex;align-items:center}
+  .cmpnamebar-track{display:flex;flex:0 0 auto}
   .cmpnamecell{flex:0 0 auto;width:238px;padding:9px 10px;font-size:14px;font-weight:700;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
   .cmptable th.cmphead h3{margin:6px 0 2px;font-size:16.5px}
@@ -471,9 +472,10 @@
      項目名の固定列は維持し、390px幅で2板分が見渡せる密度にする */
   @media (max-width:759px){
     /* スマホ：比較表の枠自体を縦にもスクロールできる高さにする。
-       ボード名バーは枠の外（上）に置くので、枠内をスクロールしてもバーは残る。
-       バーの分だけ枠の高さを差し引く */
+       ボード名バーは枠の中（表の上）にあり、枠内を縦スクロールしても
+       sticky で枠の上端に残り、横スクロールでは表と一緒に動く */
     .cmpgrid{max-height:calc(100dvh - var(--cmp-top,65px) - 58px);overflow-y:auto}
+    .cmpnamebar{top:0}
     .cmpnamebar-corner{width:78px;padding:7px 7px;font-size:12px}
     .cmpnamecell{width:138px;padding:7px 7px;font-size:13px}
     /* 固定レイアウト＋列幅指定で、長い文やサイズ選択に列が押し広げられないようにする */
@@ -967,10 +969,6 @@
   <section id="compareView" aria-label="比較表">
     <button class="backbtn" id="backBtn">← 一覧に戻る</button>
     <div class="cmpouter">
-      <div class="cmpnamebar" id="cmpNameBar" aria-hidden="true">
-        <div class="cmpnamebar-corner">ボード</div>
-        <div class="cmpnamebar-view"><div class="cmpnamebar-track" id="cmpNameTrack"></div></div>
-      </div>
       <div class="cmpgrid" id="cmpGrid"></div>
       <div class="cmpfade" aria-hidden="true"></div>
     </div>
@@ -6140,7 +6138,9 @@ function sidecutRadiusText(row, src){
   if(/\d/.test(v) && v.indexOf("未確認")<0) return v+srcBadge(src||"off");
   return '<span class="unpub">未確認</span>';
 }
-/* ボード名バーの列幅を比較表の実測幅に合わせ、横スクロール位置を同期する。
+/* ボード名バーの列幅を比較表の実測幅に合わせる。
+   バーは表と同じスクロール枠の中にあるため、横位置はネイティブスクロールに
+   任せ、ここでは幅の同期だけを行う。
    比較ビューが非表示のときは幅が測れないので、その場合は何もしない
    （表示直後に requestAnimationFrame 経由で再実行される） */
 function syncCmpBar(){
@@ -6151,13 +6151,13 @@ function syncCmpBar(){
   var lab=grid.querySelector('th.cmplab');
   var heads=grid.querySelectorAll('th.cmphead');
   if(lab&&lab.offsetWidth){
-    bar.querySelector('.cmpnamebar-corner').style.width=lab.offsetWidth+'px';
+    var corner=bar.querySelector('.cmpnamebar-corner');
+    if(corner) corner.style.width=lab.offsetWidth+'px';
     var cells=track.children;
     for(var i=0;i<heads.length&&i<cells.length;i++){
       cells[i].style.width=heads[i].offsetWidth+'px';
     }
   }
-  track.style.transform='translateX('+(-grid.scrollLeft)+'px)';
 }
 function renderCompare(){
   /* stickyツールバー（検索／並び替えバー）の実測の高さを、ボード名バーの
@@ -6211,7 +6211,14 @@ function renderCompare(){
     ["テレイン／レベル", function(c){ return specValText(c.m,'terrain')+'／'+specValText(c.m,'level'); }, "norm"],
     ["ひとこと", function(c){ return c.m.note; }, "norm"]
   ]);
-  var html='<table class="cmptable"><tbody>';
+  /* ボード名バーは表と同じスクロール枠の中に、表の直前へ入れる。
+     全台数分（最大4台）のセルを生成し、横は表と一緒にスクロールさせる */
+  var html='<div class="cmpnamebar" id="cmpNameBar" aria-hidden="true">'+
+    '<div class="cmpnamebar-corner">ボード</div>'+
+    '<div class="cmpnamebar-track" id="cmpNameTrack">'+
+    ctxs.map(function(c){ return '<div class="cmpnamecell">'+c.m.brand+' '+c.m.name+'</div>'; }).join('')+
+    '</div></div>';
+  html+='<table class="cmptable"><tbody>';
   html+='<tr><th class="cmplab">ボード</th>'+ctxs.map(function(c){
     return '<th class="cmphead">'+'<div class="noimg sm"><span class="noimgname">'+c.m.brand+' '+c.m.name+'</span></div>'+
       '<div class="brand" style="margin-top:8px">'+c.m.brand+countryChip(c.m.brand)+seasonBadge(c.m)+genderBadge(c.m)+'</div><h3>'+c.m.name+(isPopular(c.m)?'<span class="popinline">🔥人気</span>':'')+'</h3>'+c.sizeCtl+'</th>';
@@ -6230,15 +6237,10 @@ function renderCompare(){
   html+='</tbody></table>';
   grid.innerHTML=html;
   grid.scrollLeft=0;
-  /* ボード名バーにも同じ並びで名前を入れ、列幅と横位置を表に同期する */
-  var nameTrack=document.getElementById('cmpNameTrack');
-  if(nameTrack){
-    nameTrack.innerHTML=ctxs.map(function(c){
-      return '<div class="cmpnamecell">'+c.m.brand+' '+c.m.name+'</div>';
-    }).join('');
-  }
+  grid.scrollTop=0;
+  /* 列幅の同期は、表示されてレイアウトが確定したあとにも測り直す */
   syncCmpBar();
-  requestAnimationFrame(syncCmpBar);
+  requestAnimationFrame(function(){ syncCmpBar(); requestAnimationFrame(syncCmpBar); });
   grid.querySelectorAll('select[data-cmpsize]').forEach(function(sel){
     sel.addEventListener('change',function(){
       cmpSizeSel[sel.getAttribute('data-cmpsize')]=sel.value;
@@ -6249,11 +6251,8 @@ function renderCompare(){
     btn.addEventListener('click',function(){ openDetail(btn.getAttribute('data-cmpdetail')); });
   });
 }
-/* 表を横スクロールしたらボード名バーも同じ量だけずらす */
-document.getElementById('cmpGrid').addEventListener('scroll',function(){
-  var t=document.getElementById('cmpNameTrack');
-  if(t) t.style.transform='translateX('+(-this.scrollLeft)+'px)';
-},{passive:true});
+/* 横スクロールの同期は不要：ボード名バーは表と同じ枠の中にあり、
+   枠のスクロールで表と一緒にネイティブに動く */
 /* 画面幅が変わったら列幅を測り直す */
 window.addEventListener('resize',function(){
   if(document.getElementById('compareView').classList.contains('show')) syncCmpBar();
@@ -6265,6 +6264,9 @@ document.getElementById('doCompare').addEventListener('click',function(){
   document.querySelector('.filters').style.display='none';
   document.getElementById('count').style.display='none';
   document.getElementById('compareView').classList.add('show');
+  /* 表示された状態で列幅を測り直す（非表示中の renderCompare では測れない） */
+  syncCmpBar();
+  requestAnimationFrame(syncCmpBar);
   window.scrollTo({top:0});
 });
 document.getElementById('backBtn').addEventListener('click',function(){

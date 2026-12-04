@@ -441,7 +441,15 @@
   .cmptable th.cmplab{position:sticky;left:0;z-index:3;background:var(--card);color:var(--ink2);
     font-weight:600;width:102px;min-width:102px;max-width:102px;
     box-shadow:8px 0 10px -8px rgba(22,52,33,.45)}
-  .cmptable th.cmphead{min-width:238px;font-weight:400}
+  /* ヘッダー行（板名）は上固定：ページスクロール時は sticky ツールバー（検索／
+     並び替えバー）の高さ（--cmp-top、JSで実測して設定）分だけ下にずらして
+     板名が見切れないようにする。左列の固定より上に重ね、下方向の影で区切る */
+  .cmptable th.cmphead{position:sticky;top:var(--cmp-top,65px);z-index:4;background:var(--card);
+    min-width:238px;font-weight:400;
+    box-shadow:0 8px 10px -8px rgba(22,52,33,.45)}
+  /* 左上の角セル：左固定＋上固定の両方に効かせ、最前面に置く */
+  .cmptable tr:first-child th.cmplab{top:var(--cmp-top,65px);z-index:5;
+    box-shadow:8px 0 10px -8px rgba(22,52,33,.45),0 8px 10px -8px rgba(22,52,33,.45)}
   .cmptable th.cmphead h3{margin:6px 0 2px;font-size:16.5px}
   .cmptable .boardimg{height:128px}
   .cmptable td.cmpcell{font-weight:600;min-width:238px}
@@ -456,6 +464,13 @@
   /* 比較表：スマホでは列幅・文字・余白・画像を詰めて横スクロール量を減らす。
      項目名の固定列は維持し、390px幅で2板分が見渡せる密度にする */
   @media (max-width:759px){
+    /* スマホ：横スクロール用の枠が縦の sticky を閉じ込めてページスクロールでは
+       ヘッダーが固定されないため、比較表の枠自体を縦にもスクロールできる高さにし、
+       枠内スクロールで板名（ヘッダー行）が枠の上に固定されるようにする。
+       枠内ではツールバー分のオフセットは不要なので top:0 に戻す */
+    .cmpgrid{max-height:calc(100dvh - var(--cmp-top,65px) - 14px);overflow-y:auto}
+    .cmptable th.cmphead{top:0}
+    .cmptable tr:first-child th.cmplab{top:0}
     /* 固定レイアウト＋列幅指定で、長い文やサイズ選択に列が押し広げられないようにする */
     .cmptable{font-size:12.5px;table-layout:fixed}
     .cmptable th,.cmptable td{padding:6px 7px}
@@ -6116,6 +6131,10 @@ function sidecutRadiusText(row, src){
   return '<span class="unpub">未確認</span>';
 }
 function renderCompare(){
+  /* stickyツールバー（検索／並び替えバー）の実測の高さを、比較表ヘッダーの
+     上固定オフセット（--cmp-top）に反映する（条件チップ表示時はバーが高くなる） */
+  var tb=document.getElementById('toolbar');
+  if(tb) document.documentElement.style.setProperty('--cmp-top', tb.offsetHeight+'px');
   var grid=document.getElementById('cmpGrid');
   var ctxs=selected.map(function(id){
     var m=MODELS.filter(function(x){return x.id===id;})[0];

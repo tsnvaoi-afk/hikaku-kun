@@ -6421,21 +6421,19 @@ render();
     msg.style.display=empty?'block':'none';
     if(grid) grid.style.display=empty?'none':'';
   }
+  function persist(){
+    try{ localStorage.setItem(KEY,JSON.stringify(favorites)); }catch(e){}
+    if(window.__gnavBadge) window.__gnavBadge();
+  }
+  var origRender=window.render;
+  window.render=function(){ origRender(); persist(); syncMsg(); };
   function applyHash(){
     var on=(location.hash==='#favorites');
-    if(on!==favView){ favView=on; shown=(typeof PAGE!=='undefined'?PAGE:24); render(); }
+    if(on!==favView){ favView=on; shown=(typeof PAGE!=='undefined'?PAGE:24); origRender(); persist(); }
     syncMsg();
   }
   window.addEventListener('hashchange',applyHash);
-  document.addEventListener('click',function(e){
-    if(!e.target.closest) return;
-    if(!e.target.closest('[data-fav]')) return;
-    try{ localStorage.setItem(KEY,JSON.stringify(favorites)); }catch(err){}
-    if(window.__gnavBadge) window.__gnavBadge();
-    if(favView) render();
-    syncMsg();
-  });
-  if(changed) render();
+  if(changed) origRender();
   applyHash();
 })();
 </script>

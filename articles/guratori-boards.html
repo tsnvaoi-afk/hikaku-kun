@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="グラトリ（地面の技）向けのスノーボード板5枚を、硬さ・形・板のそり方のデータで順位付け。Bataleon Disaster、Salomon Sleepwalker、SPREAD DX、November D4、FNTC TNT Rを比べます。" />
+<link rel="icon" href="/favicon.png" />
+<title>初心者向けスノーボード板、人気の入門モデル5枚をデータで比較｜スノーボード比較くん</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SZZCK7J2WS"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-SZZCK7J2WS');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="../img/articles/beginner-boards-hero.webp"
+              imagesrcset="../img/articles/beginner-boards-hero-sp.webp 750w, ../img/articles/beginner-boards-hero.webp 1368w"
+              imagesizes="(max-width: 720px) calc(100vw - 36px), 684px">
+<style>
+:root {
+--bg: #f3efe6;
+--surface: #fffdf8;
+--surface-2: #ece5d8;
+--ink: #2b2620;
+--ink-soft: #6b6154;
+--line: #ddd3c0;
+--green: #16a34a;
+--green-dark: #1b6b44;
+--green-ink: #1b6b44;
+--green-soft: #e4ead9;
+--shadow: 0 1px 3px rgba(20, 60, 35,.08), 0 8px 24px rgba(20, 60, 35,.06);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #171410;
+--surface: #221e18;
+--surface-2: #2b261e;
+--ink: #ece5d8;
+--ink-soft: #b3a893;
+--line: #3d362b;
+--green: #22c55e;
+--green-dark: #7fb98e;
+--green-ink: #cfe3c0;
+--green-soft: #2a3324;
+--shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+}
+}
+* { box-sizing: border-box;}
+html { -webkit-text-size-adjust: 100%;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+font-size: 16px;
+line-height: 1.85;
+}
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem;}
+img { max-width: 100%; display: block;}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 18px 56px;}
+
+/* ---------- Article header ---------- */
+.meta-row {
+display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+padding-top: 26px;
+}
+.chip {
+display: inline-flex; align-items: center; min-height: 32px;
+padding: 2px 12px; border-radius: 999px;
+background: var(--green); color: #fff;
+font-size: 13px; font-weight: 700; letter-spacing:.02em;
+}
+.meta-row.no { font-size: 13px; font-weight: 700; color: var(--ink-soft);}
+h1 {
+font-size: 27px; line-height: 1.45; font-weight: 900;
+margin: 14px 0 10px; letter-spacing:.01em;
+}
+.lead { font-size: 16.5px; color: var(--ink-soft); margin: 0 0 20px;}
+.hero {
+border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+border: 1px solid var(--line);
+}
+.hero img { width: 100%; height: auto;}
+
+/* ---------- Conclusion box ---------- */
+.conclusion {
+margin-top: 22px;
+background: var(--surface);
+border: 2px solid var(--green);
+border-radius: 14px;
+padding: 18px 20px 16px;
+box-shadow: var(--shadow);
+}
+.conclusion.label {
+display: inline-block; font-size: 13px; font-weight: 900;
+color: var(--green-dark); margin-bottom: 6px;
+}
+.conclusion.big {
+font-size: 21px; font-weight: 900; line-height: 1.55; margin: 0 0 8px;
+}
+.conclusion.big em {
+font-style: normal; color: var(--green-dark);
+background: linear-gradient(transparent 62%, var(--green-soft) 62%);
+padding: 0 2px;
+}
+.conclusion p { margin: 0; font-size: 15px; color: var(--ink-soft);}
+
+/* ---------- Sections ---------- */
+section { margin-top: 44px;}
+h2 {
+font-size: 21px; font-weight: 900; line-height: 1.5;
+margin: 0 0 14px; padding-left: 14px;
+border-left: 6px solid var(--green);
+}
+h3 { font-size: 17px; font-weight: 900; margin: 22px 0 6px;}
+p { margin: 0 0 14px;}
+strong { font-weight: 900;}
+.accent { color: var(--green-dark); font-weight: 900;}
+
+/* ---------- Table ---------- */
+.table-card {
+background: var(--surface); border: 1px solid var(--line);
+border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+}
+table { width: 100%; border-collapse: collapse; font-size: 16px;}
+caption { text-align: left; font-size: 13px; color: var(--ink-soft); padding: 12px 16px 0;}
+th, td { padding: 13px 16px; text-align: left;}
+thead th {
+background: var(--surface-2); font-size: 13.5px; font-weight: 700;
+color: var(--ink-soft); border-bottom: 1px solid var(--line);
+}
+tbody tr + tr td, tbody tr + tr th { border-top: 1px solid var(--line);}
+tbody th { font-weight: 700; white-space: nowrap; width: 38%;}
+tbody td { font-weight: 900; color: var(--green-ink); font-size: 17px;}
+tbody tr.hit { background: var(--green-soft);}
+.table-note { font-size: 13.5px; color: var(--ink-soft); margin-top: 10px;}
+
+/* ---------- Calculator ---------- */
+.calc {
+background: var(--surface); border: 1px solid var(--line);
+border-radius: 14px; box-shadow: var(--shadow);
+padding: 20px;
+}
+.calc.height-out {
+display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px;
+}
+.calc.height-out.num { font-size: 30px; font-weight: 900; color: var(--green-ink); line-height: 1.2;}
+.calc.height-out.unit { font-size: 15px; font-weight: 700; color: var(--ink-soft);}
+input[type="range"] {
+width: 100%; accent-color: var(--green); height: 36px; margin: 2px 0 6px;
+}
+.range-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft); margin-bottom: 16px;}
+.calc.group-label { font-size: 13px; font-weight: 900; color: var(--ink-soft); margin: 14px 0 8px;}
+.seg { display: flex; flex-wrap: wrap; gap: 8px;}
+.seg button {
+appearance: none; border: 1.5px solid var(--line); background: var(--surface);
+color: var(--ink); border-radius: 999px; padding: 6px 16px;
+font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+min-height: 40px;
+}
+.seg button[aria-pressed="true"] {
+background: var(--green); border-color: var(--green); color: #fff;
+}
+.calc.result {
+margin-top: 20px; background: var(--surface-2);
+border-radius: 10px; padding: 16px 18px; text-align: center;
+}
+.calc.result.r-label { font-size: 13px; font-weight: 700; color: var(--ink-soft);}
+.calc.result.r-num { font-size: 34px; font-weight: 900; color: var(--green-ink); line-height: 1.3;}
+.calc.result.r-note { font-size: 13.5px; color: var(--ink-soft); margin: 2px 0 0;}
+
+/* ---------- Style list ---------- */
+.style-list { display: grid; gap: 12px;}
+.style-item {
+background: var(--surface); border: 1px solid var(--line);
+border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow);
+display: flex; gap: 14px; align-items: flex-start;
+}
+.style-item .tag {
+flex: none; margin-top: 3px; white-space: nowrap;
+font-size: 12.5px; font-weight: 900; border-radius: 6px;
+padding: 3px 9px; min-height: 28px; display: inline-flex; align-items: center;
+}
+.tag.short { background: #e0f2fe; color: #075985;}
+.tag.long { background: #ffedd5; color: #9a3412;}
+@media (prefers-color-scheme: dark) {
+.tag.short { background: #0c2f45; color: #7dd3fc;}
+.tag.long { background: #452a10; color: #fdba74;}
+}
+.style-item h3 { margin: 0 0 2px; font-size: 16.5px;}
+.style-item p { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7;}
+
+/* ---------- Mistakes ---------- */
+.mistake {
+background: var(--surface); border: 1px solid var(--line);
+border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow);
+}
+.mistake +.mistake { margin-top: 12px;}
+.mistake h3 { margin: 0 0 4px; font-size: 16.5px;}
+.mistake h3.x {
+display: inline-flex; align-items: center; justify-content: center;
+width: 24px; height: 24px; border-radius: 50%;
+background: #dc2626; color: #fff; font-size: 14px; font-weight: 900;
+margin-right: 8px; vertical-align: 2px;
+}
+.mistake p { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7;}
+
+/* ---------- CTA ---------- */
+.cta {
+margin-top: 44px; text-align: center;
+background: var(--surface); border: 1px solid var(--line);
+border-radius: 14px; box-shadow: var(--shadow);
+padding: 26px 20px 28px;
+}
+.cta p { font-size: 15.5px; margin: 0 0 16px;}
+.cta a {
+display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+min-height: 54px; padding: 10px 30px;
+background: var(--green); color: #fff; text-decoration: none;
+font-size: 17px; font-weight: 900; border-radius: 999px;
+box-shadow: 0 4px 0 var(--green-dark);
+transition: transform.08s ease, box-shadow.08s ease;
+max-width: 100%;
+}
+.cta a:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark);}
+.cta a:focus-visible,.seg button:focus-visible, input[type="range"]:focus-visible {
+outline: 3px solid var(--green-dark); outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+h1 { font-size: 32px;}
+.style-list { grid-template-columns: 1fr 1fr;}
+.conclusion.big { font-size: 23px;}
+}
+@media (prefers-reduced-motion: reduce) {
+.cta a { transition: none;}
+}
+
+/* ---------- gnav ---------- */
+.gnav-bar{position:sticky;top:0;z-index:45;display:flex;align-items:center;gap:8px;height:56px;padding:0 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.gnav-toggle{width:44px;height:44px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:none;border:none;border-radius:10px;color:var(--ink);cursor:pointer;padding:0}
+.gnav-toggle:hover{background:var(--surface-2)}
+.gnav-toggle svg path{transform-box:fill-box;transform-origin:center;transition:transform .25s ease,opacity .25s ease}
+.gnav-toggle[aria-expanded="true"] .gnav-l1{transform:translateY(5px) rotate(45deg)}
+.gnav-toggle[aria-expanded="true"] .gnav-l2{opacity:0}
+.gnav-toggle[aria-expanded="true"] .gnav-l3{transform:translateY(-5px) rotate(-45deg)}
+.gnav-logo{font-weight:900;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.gnav-overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.gnav-overlay.open{opacity:1;pointer-events:auto}
+.gnav-panel{position:fixed;top:0;left:0;z-index:65;width:min(300px,84vw);height:100%;background:var(--surface);border-radius:0 16px 16px 0;box-shadow:var(--shadow);transform:translateX(-105%);transition:transform .25s ease;padding:16px 12px;overflow-y:auto;box-sizing:border-box}
+.gnav-panel.open{transform:translateX(0)}
+.gnav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.gnav-list a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;color:var(--ink);font-weight:700;text-decoration:none;box-sizing:border-box}
+.gnav-list a:hover,.gnav-list a:focus-visible{background:var(--surface-2)}
+.gnav-list a[aria-current="page"]{background:var(--green-soft);color:var(--green-ink);box-shadow:inset 4px 0 0 var(--green)}
+.gnav-sep{border:none;border-top:1px solid var(--line);margin:12px 4px}
+.gnav-badge{display:inline-block;margin-left:auto;background:var(--green);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px}
+.gnav-badge[hidden]{display:none}
+@media (prefers-color-scheme: dark){.gnav-overlay{background:rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion: reduce){.gnav-panel,.gnav-overlay,.gnav-toggle svg path{transition:none}}
+
+
+/* gnav: 左上に常駐する少し透けた丸メニューボタン */
+.gnav-bar{position:fixed;top:10px;left:10px;z-index:45;width:48px;height:48px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--surface,var(--card)) 68%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.gnav-bar .gnav-logo{display:none}
+.gnav-toggle{background:transparent}
+.gnav-toggle:hover{background:transparent}
+body{padding-top:64px}
+
+.cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cmp-scroll table { min-width: 710px; font-size: 13.5px; line-height: 1.55; table-layout: fixed; }
+.cmp-scroll th, .cmp-scroll td { padding: 8px 10px; overflow-wrap: break-word; }
+.cmp-scroll th:first-child, .cmp-scroll td:first-child { position: sticky; left: 0; background: var(--surface); width: 92px; font-size: 12px; }
+.rk-btn { display: inline-flex; align-items: center; gap: 8px; background: #1565c0; color: #fff; font-weight: 700; padding: 12px 22px; border-radius: 10px; text-decoration: none; }
+.rk-btn .pr-in { background: #fff; color: #1565c0; border-radius: 4px; padding: 0 6px; font-size: 11px; font-weight: 700; }
+</style>
+<style>.spec-line{font-size:14px;line-height:2;background:var(--surface-2);border-radius:10px;padding:10px 14px}.rk-row{margin:10px 0 4px}</style>
+</head>
+<body>
+<header class="gnav-bar">
+  <button class="gnav-toggle" type="button" aria-controls="gnav-panel" aria-expanded="false" aria-label="メニューを開く">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="gnav-l1" d="M4 7h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="gnav-l2" d="M4 12h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="gnav-l3" d="M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <a class="gnav-logo" href="../">スノーボード比較くん</a>
+</header>
+<div class="gnav-overlay"></div>
+<nav id="gnav-panel" class="gnav-panel" aria-label="サイトメニュー" inert>
+  <ul class="gnav-list">
+    <li><a href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>ホーム</a></li>
+    <li><a href="../articles/" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>記事</a></li>
+    <li><a href="../column/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>コラム</a></li>
+  </ul>
+  <hr class="gnav-sep">
+  <ul class="gnav-list gnav-personal">
+    <li><a href="../#favorites"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>お気に入り<span class="gnav-badge" hidden>0</span></a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+<article>
+<div class="meta-row">
+<span class="chip">比較記事</span>
+<span class="no">比較くん記事 第2回</span>
+</div>
+<h1>グラトリ向けの板、おすすめ5枚をデータで順位付け</h1>
+<p class="lead">グラトリは、雪面で回ったり、板をしならせて跳んだりする地面の技です。向き・不向きは、板の硬さと形の数字にはっきり出ます。条件を決めて、データで順位をつけました。</p>
+<div class="hero">
+<img src="../img/articles/guratori-hero.webp"
+             srcset="../img/articles/guratori-hero-sp.webp 750w, ../img/articles/guratori-hero.webp 1368w"
+             sizes="(max-width: 720px) 100vw, 720px" alt="雪面で板をしならせてグラトリをする人のイラスト" />
+</div>
+
+<section aria-labelledby="h-rule">
+<h2 id="h-rule">順位の決め方</h2>
+<ul>
+<li>形が「前後がまったく同じ形」の板だけに絞る（グラトリは逆向きでも滑るので、前後が同じだと感覚が変わらない）</li>
+<li>硬さは5以下（柔らかいほど、板をしならせる技がしやすい）</li>
+<li>その中で、硬さが柔らかい順に順位をつける。同点の場合は、グラトリ専用に作られた板を上に置く</li>
+</ul>
+<p>比べる板は全部で127モデルある中から、この条件に合った5枚です。</p>
+</section>
+
+<section aria-labelledby="h-r1">
+<h2 id="h-r1">1位 Bataleon Disaster</h2>
+<p class="spec-line">価格 ¥88,000｜硬さ 2｜形 前後がまったく同じ形｜板のそり方 ゆるい山型で、両端が少し反り上がった形｜真ん中の幅 251mm（154cm）</p>
+<p>5枚の中でいちばん柔らかい1枚です。板をしならせて跳ぶ・押すといった技が、力を入れなくても決まりやすくなります。両端が反り上がった形（3BT）なので、回すときに雪面への引っかかりも少なめ。カタログの説明でも「やわらかくて遊べるジブ＆グラトリ板。プレスが決まる」とされています。</p>
+<p class="rk-row"><a class="rk-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FBataleon%2520Disaster%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天市場で見る <span class="pr-in">PR</span></a></p>
+</section>
+
+<section aria-labelledby="h-r2">
+<h2 id="h-r2">2位 Salomon Sleepwalker</h2>
+<p class="spec-line">価格 ¥77,000｜硬さ 3｜形 前後がまったく同じ形｜板のそり方 真ん中が山型で、先と後ろが少し反った形｜真ん中の幅 252mm（155cm）</p>
+<p>硬さ3と柔らかく、真ん中の山型の部分が跳ね返りの力もくれます。価格は5枚の中で2番目に手頃です。</p>
+<p class="rk-row"><a class="rk-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSalomon%2520Sleepwalker%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天市場で見る <span class="pr-in">PR</span></a></p>
+</section>
+
+<section aria-labelledby="h-r3">
+<h2 id="h-r3">3位 SPREAD DX</h2>
+<p class="spec-line">価格 ¥96,800｜硬さ 4｜形 前後がまったく同じ形｜板のそり方 山型が2か所ある形｜真ん中の幅 未確認｜サイズ展開 136〜154cm（9サイズ）</p>
+<p>グラトリ専用に作られた板です。山型が2か所ある形は、しならせた板が戻ろうとする力が強め。小さいサイズが細かく揃っているので、小柄な人でも長さを合わせやすいのも特徴です。</p>
+<p class="rk-row"><a class="rk-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSPREAD%2520DX%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天市場で見る <span class="pr-in">PR</span></a></p>
+</section>
+
+<section aria-labelledby="h-r4">
+<h2 id="h-r4">4位 November D4</h2>
+<p class="spec-line">価格 ¥99,000｜硬さ 4｜形 前後がまったく同じ形｜板のそり方 真ん中が山型の形｜真ん中の幅 250mm（154cm）｜サイズ展開 138〜154cm</p>
+<p>国産のグラトリ定番です。真ん中が山型の形で跳ね返りがはっきりしていて、しなりと反発の両方があります。</p>
+<p class="rk-row"><a class="rk-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FNovember%2520D4%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天市場で見る <span class="pr-in">PR</span></a></p>
+</section>
+
+<section aria-labelledby="h-r5">
+<h2 id="h-r5">5位 FNTC TNT R</h2>
+<p class="spec-line">価格 ¥71,500｜硬さ 4.5｜形 前後がまったく同じ形｜板のそり方 山型が2か所ある形｜真ん中の幅 250mm（153cm）｜サイズ展開 139〜160cm</p>
+<p>5枚の中でいちばん安く、比較くんの人気調査ではグラトリ部門の人気No.1です。硬さ4.5と少し硬めなので順位は5位ですが、よく選ばれている理由のある1枚です。</p>
+<p><a href="../models/fntc-tnt-r.html">TNT Rのスペック詳細ページ</a></p>
+<p class="rk-row"><a class="rk-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FFNTC%2520TNT%2520R%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天市場で見る <span class="pr-in">PR</span></a></p>
+</section>
+
+<section aria-labelledby="h-table">
+<h2 id="h-table">5枚を並べて比較</h2>
+<div class="table-card">
+<div class="cmp-scroll">
+<table>
+<thead>
+<tr><th>項目</th><th>Bataleon Disaster</th><th>Salomon Sleepwalker</th><th>SPREAD DX</th><th>November D4</th><th>FNTC TNT R</th></tr>
+</thead>
+<tbody>
+<tr><th>順位</th><td>1位</td><td>2位</td><td>3位</td><td>4位</td><td>5位</td></tr>
+<tr><th>価格（定価）</th><td>¥88,000</td><td>¥77,000</td><td>¥96,800</td><td>¥99,000</td><td>¥71,500</td></tr>
+<tr><th>硬さ（10段階）</th><td>2</td><td>3</td><td>4</td><td>4</td><td>4.5</td></tr>
+<tr><th>形</th><td>前後がまったく同じ形</td><td>前後がまったく同じ形</td><td>前後がまったく同じ形</td><td>前後がまったく同じ形</td><td>前後がまったく同じ形</td></tr>
+<tr><th>板のそり方</th><td>ゆるい山型で両端が少し反り上がった形</td><td>真ん中が山型で先と後ろが少し反った形</td><td>山型が2か所ある形</td><td>真ん中が山型の形</td><td>山型が2か所ある形</td></tr>
+<tr><th>真ん中の幅</th><td>251mm（154cm）</td><td>252mm（155cm）</td><td>未確認</td><td>250mm（154cm）</td><td>250mm（153cm）</td></tr>
+<tr><th>楽天市場（PR）</th><td><a href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FBataleon%2520Disaster%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天で見る</a></td><td><a href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSalomon%2520Sleepwalker%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天で見る</a></td><td><a href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSPREAD%2520DX%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天で見る</a></td><td><a href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FNovember%2520D4%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天で見る</a></td><td><a href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FFNTC%2520TNT%2520R%252026-27%2F&link_type=text" target="_blank" rel="sponsored noopener">楽天で見る</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="table-note">硬さは比較くんの基準で10段階にそろえた数値です。真ん中の幅は代表サイズの数値で、選ぶサイズによって変わります。</p>
+</section>
+
+<div class="cta">
+<p>グラトリの板は全部で127モデル載っています。硬さや長さで絞って探せます。</p>
+<a href="https://hikaku-kun.com/">スノーボード比較くんで探す
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+</div>
+</article>
+</main>
+
+
+
+
+<script>
+(function(){
+  var btn=document.querySelector('.gnav-toggle');
+  var panel=document.getElementById('gnav-panel');
+  var overlay=document.querySelector('.gnav-overlay');
+  if(!btn||!panel||!overlay) return;
+  var KEY='hikakukun-favorites';
+  function badge(){
+    var b=panel.querySelector('.gnav-badge'); if(!b) return;
+    var n=0;
+    try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); if(Array.isArray(a)) n=a.length; }catch(e){}
+    b.textContent=n; b.hidden=(n===0);
+  }
+  window.__gnavBadge=badge; badge();
+  window.addEventListener('storage',function(e){ if(e.key===KEY) badge(); });
+  function open(){
+    panel.classList.add('open'); overlay.classList.add('open');
+    panel.removeAttribute('inert'); btn.setAttribute('aria-expanded','true');
+    btn.setAttribute('aria-label','メニューを閉じる');
+    document.body.style.overflow='hidden';
+    var first=panel.querySelector('a'); if(first) first.focus();
+  }
+  function close(){
+    panel.classList.remove('open'); overlay.classList.remove('open');
+    panel.setAttribute('inert',''); btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-label','メニューを開く');
+    document.body.style.overflow='';
+    btn.focus();
+  }
+  btn.addEventListener('click',function(){ panel.classList.contains('open')?close():open(); });
+  overlay.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&panel.classList.contains('open')) close(); });
+  panel.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+})();
+</script>
+</body>
+</html>

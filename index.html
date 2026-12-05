@@ -837,12 +837,12 @@
 @media (prefers-color-scheme: dark){.gnav-overlay{background:rgba(0,0,0,.6)}}
 @media (prefers-reduced-motion: reduce){.gnav-panel,.gnav-overlay,.gnav-toggle svg path{transition:none}}
 .toolbar{top:56px}
-/* 比較表: スマホでは項目列＋2枚分が画面に収まる幅にする */
+/* 比較表: スマホでは項目列64px＋ボード列を画面幅から決め、2枚分が画面に収まるようにする（既存ルールと同じ複合セレクタで確実に上書きする） */
 @media (max-width:759px){
 .cmptable{font-size:12px}
-.cmplab{width:64px;min-width:64px;max-width:64px}
-.cmphead{min-width:calc((100vw - 96px)/2);width:calc((100vw - 96px)/2)}
-.cmpcell{min-width:calc((100vw - 96px)/2)}
+.cmptable th.cmplab{width:64px;min-width:64px;max-width:64px}
+.cmptable th.cmphead{width:calc((100vw - 96px)/2);min-width:calc((100vw - 96px)/2)}
+.cmptable td.cmpcell{min-width:calc((100vw - 96px)/2)}
 }
 
 

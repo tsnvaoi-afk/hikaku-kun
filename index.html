@@ -839,10 +839,10 @@
 .toolbar{top:0;padding-left:66px}
 /* 比較表: スマホでは項目列64px＋ボード列を画面幅から決め、2枚分が画面に収まるようにする（既存ルールと同じ複合セレクタで確実に上書きする） */
 @media (max-width:759px){
-.cmptable{font-size:12px}
+.cmptable{font-size:12px;width:100%}
 .cmptable th.cmplab{width:64px;min-width:64px;max-width:64px}
-.cmptable th.cmphead{width:calc((100vw - 96px)/2);min-width:calc((100vw - 96px)/2)}
-.cmptable td.cmpcell{min-width:calc((100vw - 96px)/2)}
+.cmptable th.cmphead{width:auto;min-width:0}
+.cmptable td.cmpcell{min-width:0}
 }
 
 

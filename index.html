@@ -5636,7 +5636,7 @@ function renderDetail(){
   var m=MODELS.filter(function(x){return x.id===detailId;})[0];
   if(!m) return;
   var vm = (detailSeason==="2526") ? makeAltView(m) : m;
-  document.getElementById('detailBody').innerHTML = detailBodyHtml(vm);
+  document.getElementById('detailBody').innerHTML = detailBodyHtml(vm) + (isPopular(m) ? '<p style="text-align:center;margin:20px 0 4px"><a href="models/' + m.id + '.html" style="color:var(--forest-d);font-weight:700;text-decoration:underline">このモデルの個別ページ →</a></p>' : '');
   var back=document.getElementById('detailBackBtn');
   if(back) back.addEventListener('click', closeDetail);
   document.querySelectorAll('#detailBody input[data-sizecmp]').forEach(function(cb){

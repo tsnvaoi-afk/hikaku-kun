@@ -837,6 +837,14 @@
 @media (prefers-color-scheme: dark){.gnav-overlay{background:rgba(0,0,0,.6)}}
 @media (prefers-reduced-motion: reduce){.gnav-panel,.gnav-overlay,.gnav-toggle svg path{transition:none}}
 .toolbar{top:56px}
+/* 比較表: スマホでは項目列＋2枚分が画面に収まる幅にする */
+@media (max-width:759px){
+.cmptable{font-size:12px}
+.cmplab{width:64px;min-width:64px;max-width:64px}
+.cmphead{min-width:calc((100vw - 96px)/2);width:calc((100vw - 96px)/2)}
+.cmpcell{min-width:calc((100vw - 96px)/2)}
+}
+
 
 </style>
   <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">

@@ -858,6 +858,11 @@
 .gnav-bar .gnav-logo{display:none}
 .gnav-toggle{background:transparent}
 .gnav-toggle:hover{background:transparent}
+/* スマホ: 上下反転 — 絞り込みバーを最上段に張り付け、丸メニューボタンはその下に置く */
+@media (max-width:759px){
+  .toolbar{padding-left:4px}
+  .gnav-bar{top:75px}
+}
 </style>
   <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 </head>
@@ -6455,6 +6460,20 @@ render();
   window.addEventListener('hashchange',applyHash);
   if(changed) origRender();
   applyHash();
+})();
+</script>
+<script>
+/* スマホ: 丸メニューボタンを絞り込みバー（条件チップ表示時はその分も）の真下に追従させる */
+(function(){
+  var bar=document.querySelector('.gnav-bar'), tb=document.getElementById('toolbar');
+  if(!bar||!tb) return;
+  function sync(){
+    if(window.innerWidth<=759){ bar.style.top=(tb.offsetHeight+8)+'px'; }
+    else{ bar.style.top=''; }
+  }
+  if(window.ResizeObserver){ new ResizeObserver(sync).observe(tb); }
+  window.addEventListener('resize',sync);
+  sync();
 })();
 </script>
 </body>

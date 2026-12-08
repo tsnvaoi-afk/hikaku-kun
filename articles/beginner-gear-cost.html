@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.png" />
+    <title>初心者一式いくら？レンタルとの損益分岐</title>
+<link rel="canonical" href="https://hikaku-kun.com/articles/beginner-gear-cost.html" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SZZCK7J2WS"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-SZZCK7J2WS');
+</script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f3efe6;
+        --surface: #fffdf8;
+        --ink: #2b2620;
+        --ink-soft: #5c554b;
+        --line: #ddd5c3;
+        --green: #16a34a;
+        --green-dark: #128a3e;
+        --green-soft: #e7f3e4;
+        --accent: #d97b2f;
+        --chip: #efe9da;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d1a15;
+          --surface: #292520;
+          --ink: #f0ead9;
+          --ink-soft: #bdb29c;
+          --line: #453e31;
+          --green: #4cc46e;
+          --green-dark: #4cc46e;
+          --green-soft: #22301f;
+          --accent: #e89a55;
+          --chip: #373126;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, "Noto Sans JP", sans-serif;
+        font-size: 16px;
+        line-height: 1.9;
+        -webkit-text-size-adjust: 100%;
+      }
+      a { color: var(--green-dark); }
+
+      /* ===== ハンバーガーメニュー ===== */
+      .menu-btn {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top, 0px));
+        left: 12px;
+        z-index: 60;
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: color-mix(in srgb, var(--surface) 78%, transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        cursor: pointer;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 5px;
+        box-shadow: 0 2px 10px rgba(43, 38, 32, .14);
+      }
+      .menu-btn span {
+        display: block; width: 20px; height: 2px;
+        background: var(--ink); border-radius: 2px;
+      }
+      .menu-overlay {
+        position: fixed; inset: 0; z-index: 70;
+        background: rgba(30, 26, 20, .45);
+        opacity: 0; pointer-events: none;
+        transition: opacity .25s ease;
+      }
+      .menu-panel {
+        position: fixed; top: 0; left: 0; bottom: 0; z-index: 80;
+        width: min(280px, 82vw);
+        background: var(--surface);
+        border-right: 1px solid var(--line);
+        transform: translateX(-105%);
+        transition: transform .28s ease;
+        padding: 84px 22px 32px;
+        overflow-y: auto;
+      }
+      body.menu-open .menu-overlay { opacity: 1; pointer-events: auto; }
+      body.menu-open .menu-panel { transform: translateX(0); }
+      .menu-panel .menu-title {
+        font-size: .8rem; font-weight: 700; letter-spacing: .08em;
+        color: var(--ink-soft); margin: 0 0 10px;
+      }
+      .menu-panel nav a {
+        display: block; padding: 12px 4px;
+        color: var(--ink); text-decoration: none; font-weight: 600;
+        border-bottom: 1px solid var(--line);
+      }
+      .menu-panel nav a:last-child { border-bottom: none; }
+      .menu-panel .menu-sub { margin-top: 26px; }
+      .menu-panel .menu-sub a { font-weight: 500; font-size: .95rem; }
+      @media (prefers-reduced-motion: reduce) {
+        .menu-panel, .menu-overlay { transition: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* ===== レイアウト ===== */
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px 56px; }
+      header.article-head { padding-top: 76px; }
+      .hero {
+        width: 100%; border-radius: 14px; display: block;
+        border: 1px solid var(--line);
+      }
+      h1 {
+        font-size: 1.65rem; line-height: 1.45; margin: 22px 0 6px;
+        letter-spacing: .01em;
+      }
+      .lead { color: var(--ink-soft); margin: 0 0 8px; }
+      h2 {
+        font-size: 1.28rem; line-height: 1.5;
+        margin: 46px 0 14px; padding-left: 12px;
+        border-left: 5px solid var(--green);
+      }
+      h3 { font-size: 1.08rem; margin: 28px 0 8px; }
+      p { margin: 0 0 16px; }
+      strong { font-weight: 700; }
+      .num { font-variant-numeric: tabular-nums; }
+
+      /* ===== 結論ボックス ===== */
+      .conclusion {
+        background: var(--green-soft);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 20px 8px;
+        margin: 26px 0 8px;
+      }
+      .conclusion .c-title { font-weight: 800; margin: 0 0 10px; font-size: 1.05rem; }
+      .conclusion ol { margin: 0 0 10px; padding-left: 1.4em; }
+      .conclusion li { margin-bottom: 8px; }
+
+      /* ===== 表 ===== */
+      .tbl-scroll { margin: 14px 0 6px; }
+      table {
+        width: 100%; border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px; overflow: hidden;
+        font-size: .94rem; line-height: 1.6;
+      }
+      th, td { padding: 10px 12px; text-align: left; vertical-align: top; }
+      thead th { background: var(--chip); font-weight: 700; }
+      tbody tr + tr td, tbody tr + tr th { border-top: 1px solid var(--line); }
+      td.price, th.price { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      tr.total td { font-weight: 800; background: var(--green-soft); }
+      .tbl-note { font-size: .88rem; color: var(--ink-soft); margin: 6px 0 18px; }
+
+      .big-num {
+        font-size: 1.5rem; font-weight: 800; color: var(--green-dark);
+        white-space: nowrap;
+      }
+
+      /* ===== シミュレーター ===== */
+      .sim {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 20px 20px;
+        margin: 20px 0 8px;
+      }
+      .sim h3 { margin-top: 0; }
+      .sim label { display: block; font-weight: 700; font-size: .92rem; margin: 14px 0 6px; }
+      .sim select {
+        width: 100%; padding: 8px 10px; font-size: 1rem;
+        border: 1px solid var(--line); border-radius: 8px;
+        background: var(--bg); color: var(--ink);
+      }
+      .sim input[type="range"] { width: 100%; accent-color: var(--green); min-height: 2.25rem; }
+      .sim .days-val { font-weight: 800; color: var(--green-dark); }
+      .sim-result {
+        margin-top: 18px; padding: 14px 16px;
+        background: var(--green-soft); border-radius: 10px;
+        font-size: .98rem; line-height: 1.7;
+      }
+      .sim-result .r-big { font-size: 1.3rem; font-weight: 800; }
+
+      /* ===== 理由リスト ===== */
+      .reasons { display: grid; gap: 12px; margin: 16px 0 8px; }
+      .reason {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px;
+      }
+      .reason .r-head { font-weight: 800; margin: 0 0 4px; }
+      .reason .r-head .r-no { color: var(--green-dark); margin-right: .4em; }
+      .reason p { margin: 0; font-size: .95rem; }
+
+      .steps { margin: 14px 0 8px; padding-left: 1.4em; }
+      .steps li { margin-bottom: 10px; }
+
+      /* ===== 商品カード ===== */
+      .cards { display: grid; gap: 16px; margin: 18px 0 8px; }
+      @media (min-width: 560px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .card .img-link { display: block; background: #fff; }
+      .card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; }
+      .card .card-body { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .pr {
+        align-self: flex-start;
+        font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+        border: 1px solid var(--ink-soft); color: var(--ink-soft);
+        border-radius: 4px; padding: 1px 6px; line-height: 1.5;
+      }
+      .card .p-name { font-weight: 700; font-size: .95rem; line-height: 1.55; margin: 0; }
+      .card .p-desc { font-size: .86rem; color: var(--ink-soft); margin: 0; line-height: 1.65; flex: 1; }
+      .card .p-price { font-weight: 800; font-size: 1.08rem; margin: 2px 0 0; }
+      .card .p-price small { font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
+      .buy-btn {
+        display: block; text-align: center; text-decoration: none;
+        background: var(--green); color: #fff; font-weight: 700;
+        border-radius: 9px; padding: 11px 10px; margin-top: 6px;
+        font-size: .95rem; line-height: 1.4;
+      }
+      .buy-btn:active { background: var(--green-dark); }
+
+      /* ===== まとめ・末尾リンク ===== */
+      .closing {
+        font-size: 1.02rem;
+        border-top: 2px solid var(--line);
+        margin-top: 40px; padding-top: 20px;
+      }
+      .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
+      .foot-links a {
+        display: block; text-align: center; text-decoration: none;
+        background: var(--surface); border: 1px solid var(--line);
+        color: var(--ink); font-weight: 700; font-size: .92rem;
+        border-radius: 10px; padding: 13px 8px; line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+      <p class="menu-title">スノーボード比較くん</p>
+      <nav>
+        <a href="https://hikaku-kun.com/">トップ・ボードを探す</a>
+        <a href="https://hikaku-kun.com/articles/">記事一覧</a>
+      </nav>
+      <p class="menu-title menu-sub">この記事の目次</p>
+      <nav class="menu-sub">
+        <a href="#cost">一式そろえるといくら？</a>
+        <a href="#rental">レンタルだといくら？</a>
+        <a href="#breakeven">損益分岐は何回？</a>
+        <a href="#why-rental">最初はレンタルをすすめる理由</a>
+        <a href="#order">買うなら、この順番</a>
+        <a href="#summary">まとめ</a>
+      </nav>
+    </aside>
+
+    <div class="wrap">
+      <header class="article-head">
+        <img class="hero" src="../img/articles/beginner-gear-cost-hero.webp" srcset="../img/articles/beginner-gear-cost-hero-sp.webp 750w, ../img/articles/beginner-gear-cost-hero.webp 1368w" sizes="(max-width: 720px) 100vw, 720px" alt="紙イラスト風に並べたスノーボード一式（板・ブーツ・ウェア・ゴーグル・ニット帽）" />
+        <h1>スノーボード初心者は一式いくら？<br />レンタルとの損益分岐を計算してみた</h1>
+        <p class="lead">「一式買うと高いけど、レンタルを続けるのももったいない気がする」——初めての人が最初に悩むお金の話を、実際の販売価格とゲレンデのレンタル料金で計算しました。</p>
+      </header>
+
+      <main>
+        <div class="conclusion">
+          <p class="c-title">先に結論</p>
+          <ol>
+            <li><strong>最初はレンタルで何回か滑る</strong>のがおすすめ。続くかどうか、どんな滑りがしたいかは、滑ってみないと分かりません。</li>
+            <li>正直に言うと、<strong>格安の3点セットはあまりおすすめしません</strong>。数字の上では早く元が取れても、安さ優先の道具は結局すぐ買い替えたくなります（計算は後半で）。</li>
+            <li><strong>ウェアや小物は早めに買ってもOK</strong>。滑り方の方向性に左右されず、値段も手頃だからです。</li>
+            <li>本命の道具は、<strong>ある程度レンタルで滑って方向性が決まってから、ショップに行って良い物を買う</strong>。試着して、相談して買う高い買い物だからこそ、後悔なく長く使えます。</li>
+          </ol>
+        </div>
+
+        <h2 id="cost">一式そろえるといくら？</h2>
+        <p>スノーボードの「一式」の中心は、板・ビンディング・ブーツの<strong>3点セット</strong>です。バラバラに買うよりセットの方が割安で、楽天市場ではこのくらいの価格で売られています。</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>3点セット</th><th class="price">価格</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ZUMA DOCS</td><td class="price num">34,100円</td></tr>
+              <tr><td>ロシニョール DISTRICT INFRABLACK（23-24型落ち）</td><td class="price num">37,400円〜</td></tr>
+              <tr><td>K2 AFTERBLACK（型落ち）</td><td class="price num">59,000円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">型落ちとは、1〜2シーズン前のモデルのこと。デザインが変わる程度で性能差は小さいため、初心者の狙い目です。</p>
+        <p>これにウェア上下と小物、持ち運びのケースを足すと一式が完成します。</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>アイテム</th><th>商品例</th><th class="price">価格</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ウェア上下セット</td><td>PONTAPES PSET-40</td><td class="price num">8,990円〜</td></tr>
+              <tr><td>ウェア上下セット</td><td>PONTAPES POSKI-128ST</td><td class="price num">9,990円〜</td></tr>
+              <tr><td>ウェア上下セット</td><td>BLACKSNOW</td><td class="price num">6,800円</td></tr>
+              <tr><td>小物3点セット（ゴーグル＋ニット帽＋スヌード）</td><td>—</td><td class="price num">2,080円</td></tr>
+              <tr><td>ボードケース</td><td>VAXPOT VA-3206</td><td class="price num">3,999円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>組み合わせると、総額はこの2パターンが目安になります。</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>構成</th><th>内訳</th><th class="price">合計</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>安め構成</strong></td>
+                <td>ZUMA DOCS 34,100円＋ウェア 8,990円＋小物 2,080円＋ケース 3,999円</td>
+                <td class="price"><span class="big-num num">49,169円</span><br />約4.9万円</td>
+              </tr>
+              <tr>
+                <td><strong>標準構成</strong></td>
+                <td>K2 AFTERBLACK 59,000円＋ウェア 9,990円＋小物 2,080円＋ケース 3,999円</td>
+                <td class="price"><span class="big-num num">75,069円</span><br />約7.5万円</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">つまり初心者の一式は<strong>約5万円〜7.5万円</strong>。決して安くはありません。</p>
+
+        <h2 id="rental">レンタルだといくら？</h2>
+        <p>一方、ゲレンデのレンタルは1日単位です。大人・リフト券別で、公式サイトの料金はこの通りでした。</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>ゲレンデ</th><th>内容</th><th class="price">1日料金</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ウイングヒルズ白鳥リゾート</td><td>板＋ブーツ 5,500円＋ウェア 5,000円</td><td class="price num">10,500円</td></tr>
+              <tr><td>タングラムスキーサーカス</td><td>フルセット</td><td class="price num">14,000円</td></tr>
+              <tr><td>奥只見丸山</td><td>フルセット</td><td class="price num">8,000円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">フルセットは板・ブーツ・ウェアが全部入ったセット。ゲレンデによって差はありますが、目安は<strong>1日8,000〜14,000円</strong>です。</p>
+
+        <h2 id="breakeven">損益分岐は何回？</h2>
+        <p>リフト券は買ってもレンタルでも同じだけかかるので、比べるのは道具代だけです。一式の金額を、レンタル1日分（ここでは10,500円）で割ると——</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>構成</th><th class="price">回収までの日数</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>安め構成 49,169円</td><td class="price"><span class="big-num">約5日</span></td></tr>
+              <tr><td>標準構成 75,069円</td><td class="price"><span class="big-num">約7日</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>シーズンに何日行くかで、回収にかかる期間はこう変わります。</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>年間の滑走日数</th><th>安め構成</th><th>標準構成</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>年5日</td><td>1シーズンで回収</td><td>約1.5シーズン</td></tr>
+              <tr><td>年3日</td><td>約1.6シーズン</td><td>約2.4シーズン</td></tr>
+              <tr><td>年1〜2日</td><td colspan="2">回収に数シーズンかかるので、レンタルが割安になりやすい</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>ただし、ここで正直に言っておきたいことがあります。<strong>数字の上では「安いセットを買えば早く元が取れる」のですが、格安の3点セットはあまりおすすめしません。</strong>安さ優先の板やブーツは、滑りに慣れてくるほど物足りなさや足の合わなさが目立ってきて、結局1〜2シーズンで買い替えたくなることが多いからです。買い替えまで含めると、かえって高くつきます。回数が多い人ほど、レンタルをある程度続けてから良い物を買う方が、トータルでは安く済みます。</p>
+        <p>自分のペースだとどうなるか、置き換えて計算できます。</p>
+
+        <div class="sim">
+          <h3>損益分岐シミュレーター</h3>
+          <label for="simSet">一式の構成</label>
+          <select id="simSet">
+            <option value="49169">安め構成（49,169円）</option>
+            <option value="75069">標準構成（75,069円）</option>
+          </select>
+          <label for="simRent">レンタル1日の料金</label>
+          <select id="simRent">
+            <option value="8000">8,000円（奥只見丸山）</option>
+            <option value="10500" selected>10,500円（ウイングヒルズ白鳥）</option>
+            <option value="14000">14,000円（タングラム）</option>
+          </select>
+          <label for="simDays">シーズンに滑る日数：<span class="days-val"><span id="simDaysVal">5</span>日</span></label>
+          <input type="range" id="simDays" min="1" max="15" step="1" value="5" />
+          <div class="sim-result" id="simResult" aria-live="polite"></div>
+        </div>
+
+        <h2 id="why-rental">それでも、最初はレンタルをすすめる理由</h2>
+        <p>数字だけ見ると「5日で元が取れるなら、最初から買った方が得では？」となります。でも、最初の数回はレンタルをおすすめします。理由は3つです。</p>
+        <div class="reasons">
+          <div class="reason">
+            <p class="r-head"><span class="r-no">1</span>方向性で、買うべき板が変わる</p>
+            <p>グラトリなら柔らかいツインチップ、カービングならしっかりした板、パウダーなら幅広の板と、やりたい滑りで選ぶ板は別物です。自分が何にハマるかは、数回滑ってみないと分かりません。</p>
+          </div>
+          <div class="reason">
+            <p class="r-head"><span class="r-no">2</span>ブーツは「足に合うか」が全て</p>
+            <p>合わないブーツは痛くて滑りに集中できません。レンタルでいくつか履いてみると、自分の足の形やサイズ感がつかめてきます。ちなみにブーツ単品は安いもので12,900円〜（VISIONPEAKS A-TOP）、良いもので34,900円（head DIA LYT BOA）ほどします。</p>
+          </div>
+          <div class="reason">
+            <p class="r-head"><span class="r-no">3</span>続くかどうかは、行ってみないと分からない</p>
+            <p>寒さや筋肉痛が平気か、そもそも自分に合う遊びかどうか。数回のレンタル代は、その答えを出すための安い授業料です。</p>
+          </div>
+        </div>
+
+        <h2 id="order">買うなら、この順番</h2>
+        <ol class="steps">
+          <li><strong>レンタルで数回滑る。</strong>「続けたい」が固まるまで、道具は借り物で十分です。</li>
+          <li><strong>ウェアや小物は、早めに買ってしまってOK。</strong>板と違って滑り方の方向性で選び直す必要がなく、値段も手頃です。レンタルのウェア代は1日5,000円ほどかかるので、ウェア上下8,990円なら約2日で元が取れる計算。ゴーグルやニット帽などの小物も、自分の物だとサイズや衛生面で快適です。</li>
+          <li><strong>格安の3点セットには、急いで手を出さない。</strong>年5日ペースなら安め構成は数字の上では1シーズンで回収できますが、安い道具は慣れてくるほど物足りなくなり、買い替えで結局高くつきがちです。回数が多い人ほど、買うまでの間はレンタルでつなぐ方が無駄がありません。</li>
+          <li><strong>方向性が決まったら、ショップに行って本命の道具を良い物で揃える。</strong>ブーツは試着して足に合うものを、板はやりたい滑りを伝えて相談しながら選ぶ。高い買い物だからこそ、やりたい滑りが分かってから、実物を見て買うと後悔がなく、長く使えます。</li>
+        </ol>
+
+        <h3>道具を買ったら、メンテナンスも要る</h3>
+        <p>自分の板を持ったら、ワックスがけなどのメンテナンスも必要になります。ショップでホットワックスを頼むと1回2,000〜4,000円くらいかかるので、よく滑る人ほど、セットをそろえて家でやる方が安く済みます。かけ方の手順は<a href="https://hikaku-kun.com/articles/wax-howto.html">ワックスの記事</a>にまとめています。</p>
+        <div class="cards">
+          <article class="card">
+            <a class="img-link" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgalliumwax%2Fsx0014%2F&link_type=text" target="_blank" rel="noopener sponsored">
+              <img src="https://image.rakuten.co.jp/galliumwax/cabinet/08118109/sx0014a.jpg" alt="GALLIUM GENERAL G Set（簡易ワックス・クリーナー・ブラシ・コルク・固形ワックスのセット）" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <span class="pr">PR</span>
+              <p class="p-name">GALLIUM GENERAL G Set（SX0014）</p>
+              <p class="p-desc">簡易ワックス・クリーナー・ブラシ・コルク・固形ワックスが入った入門セット。まず手軽に始めたい人はこれから。</p>
+              <p class="p-price num">3,190円前後 <small>楽天市場</small></p>
+              <a class="buy-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgalliumwax%2Fsx0014%2F&link_type=text" target="_blank" rel="noopener sponsored">楽天市場で見る</a>
+            </div>
+          </article>
+          <article class="card">
+            <a class="img-link" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgalliumwax%2Fjb0017%2F&link_type=text" target="_blank" rel="noopener sponsored">
+              <img src="https://image.rakuten.co.jp/galliumwax/cabinet/jb0017.jpg" alt="GALLIUM Trial Waxing Set（ワクシングアイロンや固形ワックスが全部入ったホットワックス入門セット）" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <span class="pr">PR</span>
+              <p class="p-name">GALLIUM Trial Waxing Set（JB0017）</p>
+              <p class="p-desc">ワクシングアイロン、固形ワックス3色、クリーナー、スクレーパー、ブラシ類まで全部入りのホットワックス入門セット。全部ケースに収まります。</p>
+              <p class="p-price num">14,630円 <small>メーカー希望小売価格・楽天市場</small></p>
+              <a class="buy-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c8a8aa.f0ae2d8c.59c8a8ab.f8da9407/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgalliumwax%2Fjb0017%2F&link_type=text" target="_blank" rel="noopener sponsored">楽天市場で見る</a>
+            </div>
+          </article>
+        </div>
+
+        <h2 id="summary">まとめ</h2>
+        <p>初心者の一式は<strong>約5万円〜7.5万円</strong>、レンタルは<strong>1日8,000〜14,000円</strong>。損益分岐は安め構成で約5日、標準構成で約7日です。</p>
+        <p>ただし、おすすめの順番は数字の通りではありません。<strong>最初はレンタルで方向性を定めて、ウェアや小物は早めに買い、格安の3点セットには手を出さず、方向性が決まってからショップで本命の良い物を買う</strong>。この順番なら、無駄な買い物をせずに長く楽しめます。</p>
+        <p class="closing">この順番は、私が10年以上スノーボードを続けてきて思ったことです。最初に高い道具を買って「思っていた滑りと違った」と後悔するのも、安い道具を買ってすぐ買い替えるのも、どちらも結局は高くつきます。段階を踏んで、最後はショップでしっかり選ぶ方が、いちばん安く上がります。</p>
+
+        <div class="foot-links">
+          <a href="https://hikaku-kun.com/">スノーボード比較くん</a>
+          <a href="https://hikaku-kun.com/articles/">記事一覧</a>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('menuBtn');
+        var overlay = document.getElementById('menuOverlay');
+        var panel = document.getElementById('menuPanel');
+        function setOpen(open) {
+          document.body.classList.toggle('menu-open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        }
+        btn.addEventListener('click', function () {
+          setOpen(!document.body.classList.contains('menu-open'));
+        });
+        overlay.addEventListener('click', function () { setOpen(false); });
+        panel.addEventListener('click', function (e) {
+          if (e.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') setOpen(false);
+        });
+
+        var simSet = document.getElementById('simSet');
+        var simRent = document.getElementById('simRent');
+        var simDays = document.getElementById('simDays');
+        var simDaysVal = document.getElementById('simDaysVal');
+        var simResult = document.getElementById('simResult');
+        function fmt(n) { return n.toLocaleString('ja-JP'); }
+        function calc() {
+          var cost = parseInt(simSet.value, 10);
+          var rent = parseInt(simRent.value, 10);
+          var days = parseInt(simDays.value, 10);
+          simDaysVal.textContent = days;
+          var needDays = cost / rent;
+          var seasons = needDays / days;
+          var seasonText = seasons <= 1
+            ? '1シーズン以内'
+            : '約' + seasons.toFixed(1) + 'シーズン';
+          simResult.innerHTML =
+            '回収まで <span class="r-big">約' + Math.round(needDays) + '日</span> 分の滑走が必要です。<br>' +
+            'シーズン' + days + '日ペースなら <span class="r-big">' + seasonText + '</span> で元が取れる計算です。' +
+            '（一式 ' + fmt(cost) + '円 ÷ レンタル ' + fmt(rent) + '円/日）';
+        }
+        simSet.addEventListener('change', calc);
+        simRent.addEventListener('change', calc);
+        simDays.addEventListener('input', calc);
+        calc();
+      })();
+    </script>
+  </body>
+</html>

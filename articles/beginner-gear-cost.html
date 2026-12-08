@@ -248,6 +248,19 @@ gtag('config', 'G-SZZCK7J2WS');
         color: var(--ink); font-weight: 700; font-size: .92rem;
         border-radius: 10px; padding: 13px 8px; line-height: 1.5;
       }
+      .related { margin-top: 44px; }
+      .related-card {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 15px 18px; margin: 0 0 12px;
+        text-decoration: none; color: var(--ink);
+      }
+      .related-tag {
+        flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--green-dark);
+        background: var(--green-soft); border-radius: 999px; padding: 4px 11px;
+      }
+      .related-title { flex: 1 1 auto; font-weight: 700; font-size: 1rem; line-height: 1.55; }
+      .related-card svg { flex: 0 0 auto; color: var(--green); }
     </style>
   </head>
   <body>
@@ -463,6 +476,20 @@ gtag('config', 'G-SZZCK7J2WS');
         <p>初心者の一式は<strong>約5万円〜7.5万円</strong>、レンタルは<strong>1日8,000〜14,000円</strong>。損益分岐は安め構成で約5日、標準構成で約7日です。</p>
         <p>ただし、おすすめの順番は数字の通りではありません。<strong>最初はレンタルで方向性を定めて、ウェアや小物は早めに買い、格安の3点セットには手を出さず、方向性が決まってからショップで本命の良い物を買う</strong>。この順番なら、無駄な買い物をせずに長く楽しめます。</p>
         <p class="closing">この順番は、私が10年以上スノーボードを続けてきて思ったことです。最初に高い道具を買って「思っていた滑りと違った」と後悔するのも、安い道具を買ってすぐ買い替えるのも、どちらも結局は高くつきます。段階を踏んで、最後はショップでしっかり選ぶ方が、いちばん安く上がります。</p>
+
+        <div class="related">
+          <h2>関連記事</h2>
+          <a class="related-card" href="https://hikaku-kun.com/articles/beginner-boards.html">
+            <span class="related-tag">記事</span>
+            <span class="related-title">初心者向けの人気スノーボード板5枚をデータで比較</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="related-card" href="https://hikaku-kun.com/articles/wax-howto.html">
+            <span class="related-tag">記事</span>
+            <span class="related-title">初心者向け、スノーボードのワックスのかけ方</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
 
         <div class="foot-links">
           <a href="https://hikaku-kun.com/">スノーボード比較くん</a>
